@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0810">
+<title>微分音アプリシリーズ – Microtonal App Suite</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:    #08060C;
+  --panel: #100C16;
+  --bd:    #1E1826;
+  --bd2:   #2C2438;
+  --acc:   #9C8CFF;
+  --text:  #D8D4E4;
+  --muted: #605878;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100dvh;
+  padding-bottom:40px;
+}
+
+header{
+  padding:28px 20px 20px;
+  text-align:center;
+  border-bottom:1px solid var(--bd);
+  background:radial-gradient(ellipse at top, #1A1428, #08060C 70%);
+}
+header h1{
+  font-family:'Courier New',monospace;
+  font-size:1.4rem;
+  color:var(--acc);
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+header p{
+  font-size:.82rem;
+  color:var(--muted);
+  max-width:480px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+#installBanner{
+  display:none;
+  max-width:480px;
+  margin:14px auto 0;
+  background:#1A1428;
+  border:1px solid #3A2E5A;
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:.78rem;
+  color:#C0B0FF;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+#installBanner.show{display:flex;}
+#installBtn{
+  background:var(--acc);
+  color:#140F24;
+  border:none;
+  border-radius:6px;
+  padding:6px 14px;
+  font-size:.76rem;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.grid{
+  max-width:720px;
+  margin:24px auto;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px;
+  text-decoration:none;
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, transform .1s;
+}
+.card:hover{border-color:var(--acc);transform:translateY(-1px);}
+.card:active{transform:translateY(0);}
+
+.card-top{display:flex;align-items:center;gap:10px;}
+.card-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.card-num{
+  font-family:'Courier New',monospace;font-size:.65rem;color:var(--muted);
+}
+.card-title{font-size:.95rem;font-weight:700;}
+.card-desc{font-size:.76rem;color:var(--muted);line-height:1.55;}
+.card-tag{
+  display:inline-block;font-size:.62rem;color:var(--acc);
+  background:#1A1428;border:1px solid #2C2050;border-radius:10px;
+  padding:2px 8px;margin-top:2px;align-self:flex-start;
+}
+
+.section-label{
+  max-width:720px;margin:24px auto 4px;padding:0 20px;
+  font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;
+}
+
+footer{
+  text-align:center;padding:30px 20px 10px;
+  font-size:.7rem;color:#3A3450;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎼 微分音アプリシリーズ</h1>
+  <p>Terpstraキーボードから自動作曲エンジンまで ── 11個の自己完結型マイクロトーナル・ツール集</p>
+  <div id="installBanner">
+    <span>📲 ホーム画面に追加してオフラインでも使えます</span>
+    <button id="installBtn">インストール</button>
+  </div>
+</header>
+
+<div class="section-label">🎹 演奏・音源</div>
+<div class="grid">
+
+  <a class="card" href="terpstra-keyboard.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#1A1E3A">⬡</div>
+      <div><div class="card-num">01</div><div class="card-title">Terpstra Keyboard</div></div>
+    </div>
+    <div class="card-desc">六角形配列の微分音鍵盤。12〜72-EDO対応、Wicki-Hayden配列で全調同一運指。</div>
+  </a>
+
+  <a class="card" href="offtonic-synth.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#2A1A3A">🎛</div>
+      <div><div class="card-num">02</div><div class="card-title">OFFTONIC Synth</div></div>
+    </div>
+    <div class="card-desc">18種の音律を切替可能な本格シンセ。ADSR・フィルター・PCキーボード対応。</div>
+  </a>
+
+  <a class="card" href="the-monochord.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#0E2E24">🎵</div>
+      <div><div class="card-num">03</div><div class="card-title">The Monochord</div></div>
+    </div>
+    <div class="card-desc">一弦琴シミュレータ。整数比を弦の分割位置として視覚的に探索。</div>
+  </a>
+
+  <a class="card" href="flutomat.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#241A0C">🎋</div>
+      <div><div class="card-num">04</div><div class="card-title">Flutomat</div></div>
+    </div>
+    <div class="card-desc">微分音フルートの指穴位置を音響物理学に基づいて計算。実楽器製作向け。</div>
+  </a>
+
+</div>
+
+<div class="section-label">👂 耳のトレーニング・分析</div>
+<div class="grid">
+
+  <a class="card" href="just-intonation-ear-trainer.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#2A1420">👂</div>
+      <div><div class="card-num">05</div><div class="card-title">JI Ear Trainer</div></div>
+    </div>
+    <div class="card-desc">純正律音程の聞き分けクイズ。統計パネルで弱点音程を可視化。</div>
+  </a>
+
+  <a class="card" href="edjiruler.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#0C1E28">📏</div>
+      <div><div class="card-num">06</div><div class="card-title">edjiruler</div></div>
+    </div>
+    <div class="card-desc">EDOが純正律をどれだけ正確に近似するかをルーラー図で比較。</div>
+  </a>
+
+  <a class="card" href="calculator-centsratio.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#0E1E1A">🧮</div>
+      <div><div class="card-num">07</div><div class="card-title">Cents/Ratio Calc</div></div>
+    </div>
+    <div class="card-desc">セント・半音・整数比・周波数を相互リンクで即時変換。</div>
+  </a>
+
+  <a class="card" href="tuning-finder-online.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#141A2E">🔍</div>
+      <div><div class="card-num">08</div><div class="card-title">Tuning Finder</div></div>
+    </div>
+    <div class="card-desc">目標音程から最適なEDOを自動検索・ランキング。精度⇄シンプルさ調整可。</div>
+  </a>
+
+</div>
+
+<div class="section-label">🎼 スケール・作曲</div>
+<div class="grid">
+
+  <a class="card" href="scale-workshop.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#1A1626">🎼</div>
+      <div><div class="card-num">09</div><div class="card-title">Scale Workshop</div></div>
+      <span class="card-tag">💾 保存/共有/MIDI</span>
+    </div>
+    <div class="card-desc">オリジナルスケールをテキストで設計。.scl入出力対応。</div>
+  </a>
+
+  <a class="card" href="chord-visualizer.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#26120E">🔴</div>
+      <div><div class="card-num">10</div><div class="card-title">Chord Visualizer</div></div>
+      <span class="card-tag">💾 保存/共有</span>
+    </div>
+    <div class="card-desc">円周上の多角形として和音を可視化。RGB色指定・対称性判定。</div>
+  </a>
+
+  <a class="card" href="microtonal-orchestra-composer.html">
+    <div class="card-top">
+      <div class="card-icon" style="background:#1E1810">🎻</div>
+      <div><div class="card-num">11</div><div class="card-title">Auto-Composer</div></div>
+      <span class="card-tag">💾 保存/共有/MIDI</span>
+    </div>
+    <div class="card-desc">5パート編成のアルゴリズム作曲エンジン。WAV/MIDI書き出し対応。</div>
+  </a>
+
+</div>
+
+<footer>
+  microtonalmemo (sites.google.com/site/microtonalmemo) 掲載アプリ群を参考に制作<br>
+  すべて単体HTMLファイルとして自己完結・オフライン動作
+</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').classList.remove('show');
+});
+</script>
+</body>
+</html>
